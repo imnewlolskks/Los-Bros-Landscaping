@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /integration/
+Sitemap: https://losbroslandscaping.com/sitemap.xml
