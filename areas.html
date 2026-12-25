@@ -8,7 +8,7 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>Service Areas | Los Bros Landscaping</title>
+  <title>Landscaping Service Areas | Gadsden, Rainbow City &amp; Nearby</title>
 
   <!-- Leaflet interactive map -->
   <link
@@ -17,8 +17,16 @@
   >
 
   <!-- Increase this version after future CSS changes -->
-  <link rel="stylesheet" href="style.css?v=29">
-   <link rel="stylesheet" href="quote-ai.css?v=21">
+  <link rel="stylesheet" href="style.css?v=202701">
+
+  <meta name="description" content="Find landscaping and lawn care service in Gadsden, Rainbow City, Attalla, Southside, Glencoe, Hokes Bluff and Reece City.">
+  <link rel="canonical" href="https://losbroslandscaping.com/areas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Landscaping Service Areas | Gadsden, Rainbow City &amp; Nearby">
+  <meta property="og:description" content="Find landscaping and lawn care service in Gadsden, Rainbow City, Attalla, Southside, Glencoe, Hokes Bluff and Reece City.">
+  <meta property="og:url" content="https://losbroslandscaping.com/areas.html">
+  <meta property="og:image" content="https://losbroslandscaping.com/home-bg.jpg">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 
 <body class="areas-body">
@@ -36,12 +44,12 @@
     >
   </a>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
     <a href="gallery.html">Gallery</a>
     <a href="reviews.html">Reviews</a>
-    <a class="active" href="areas.html">Service Areas</a>
+    <a class="active" aria-current="page" href="areas.html">Service Areas</a>
     <a href="contact.html">Contact</a>
   </nav>
 
@@ -116,7 +124,7 @@
       </h3>
 
       <p class="area-checker-intro">
-        Add your street, city, and ZIP code for the most accurate result.
+        Add your city or ZIP code, or tap a map location. Address searches are sent to OpenStreetMap’s geocoding service.
       </p>
 
 
@@ -486,6 +494,7 @@
 
   </div>
 
+<div class="footer-legal"><a href="privacy.html">Privacy &amp; contact information</a></div>
 </footer>
 
 
@@ -715,8 +724,7 @@ document.addEventListener("DOMContentLoaded", function () {
     )
       .addTo(serviceMap)
       .bindPopup(
-        "<strong>Selected Property</strong><br>" +
-        locationText
+        Object.assign(document.createElement("div"), { textContent: "Selected property: " + locationText })
       )
       .openPopup();
 
@@ -737,9 +745,10 @@ document.addEventListener("DOMContentLoaded", function () {
       closestResult.distance <= 12;
 
 
-    areaQuoteButton.href =
-      "contact.html?address=" +
-      encodeURIComponent(locationText);
+    areaQuoteButton.href = "contact.html#quoteForm";
+    areaQuoteButton.onclick = function () {
+      try { sessionStorage.setItem("quoteAddress", locationText === "Location selected from the map" ? "" : locationText); } catch (_) {}
+    };
 
 
     if (likelyRegularArea) {
@@ -959,8 +968,9 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
 
 
-    areaQuoteButton.href =
-      "contact.html";
+    areaQuoteButton.href = "contact.html#quoteForm";
+    areaQuoteButton.onclick = null;
+    try { sessionStorage.removeItem("quoteAddress"); } catch (_) {}
 
 
     areaQuoteButton.textContent =
@@ -1012,7 +1022,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
-
- <script src="quote-ai.js?v=21"></script>
+<div class="mobile-contact" role="navigation" aria-label="Quick contact"><a href="tel:+12566385396">Call</a><a href="sms:+12566385396">Text</a><a href="contact.html#quoteForm">Free estimate</a></div>
 </body>
 </html>
+

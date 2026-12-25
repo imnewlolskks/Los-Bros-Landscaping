@@ -8,23 +8,28 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <meta
-    name="description"
-    content="Request a free lawn care or landscaping quote from Los Bros Landscaping in Gadsden, Alabama."
-  >
+  
 
-  <title>Contact | Los Bros Landscaping</title>
+  <title>Free Landscaping Estimate | Los Bros Landscaping, Gadsden AL</title>
 
   <!-- Main website CSS -->
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=202701">
 
   <!-- Font Awesome: real icons -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   >
-  <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="quote-ai.css?v=21">
+  
+
+  <meta name="description" content="Request a free estimate for lawn care, yard cleanups and landscaping in Gadsden and nearby communities. Call or text Los Bros Landscaping.">
+  <link rel="canonical" href="https://losbroslandscaping.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Landscaping Estimate | Los Bros Landscaping, Gadsden AL">
+  <meta property="og:description" content="Request a free estimate for lawn care, yard cleanups and landscaping in Gadsden and nearby communities. Call or text Los Bros Landscaping.">
+  <meta property="og:url" content="https://losbroslandscaping.com/contact.html">
+  <meta property="og:image" content="https://losbroslandscaping.com/home-bg.jpg">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 
 <body class="contact-body">
@@ -42,13 +47,13 @@
     >
   </a>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
     <a href="gallery.html">Gallery</a>
     <a href="reviews.html">Reviews</a>
     <a href="areas.html">Service Areas</a>
-    <a class="active" href="contact.html">Contact</a>
+    <a class="active" aria-current="page" href="contact.html">Contact</a>
   </nav>
 
   <a class="quote-btn" href="#quoteForm">
@@ -119,9 +124,7 @@
     </h2>
 
     <p>
-      Add the basic details below. When you press the button,
-      your phone will open a text message with your information
-      already filled in.
+      Tell us the essentials in less than a minute. We will prepare a text message you can send with one tap.
     </p>
 
   </div>
@@ -137,9 +140,7 @@
 
       <div class="contact-form-top">
 
-        <div class="contact-form-number">
-          1
-        </div>
+
 
         <div>
           <p>Job Information</p>
@@ -149,349 +150,60 @@
       </div>
 
 
-      <form id="contactQuoteForm">
-
+      <form id="contactQuoteForm" method="post" action="contact.html#quoteForm">
         <div class="contact-form-grid">
-
-
-          <!-- NAME -->
           <div class="contact-field">
-
-            <label for="customerName">
-              Your Name <span>*</span>
-            </label>
-
-            <input
-              id="customerName"
-              name="customerName"
-              type="text"
-              placeholder="First and last name"
-              autocomplete="name"
-              required
-            >
-
+            <label for="customerName">Full name <span>*</span></label>
+            <input id="customerName" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required>
           </div>
-
-
-          <!-- PHONE -->
           <div class="contact-field">
-
-            <label for="customerPhone">
-              Phone Number <span>*</span>
-            </label>
-
-            <input
-              id="customerPhone"
-              name="customerPhone"
-              type="tel"
-              placeholder="256-555-1234"
-              autocomplete="tel"
-              required
-            >
-
+            <label for="customerPhone">Phone number <span>*</span></label>
+            <input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="256-555-1234" maxlength="25" required>
           </div>
-
-
-          <!-- EMAIL -->
-          <div class="contact-field">
-
-            <label for="customerEmail">
-              Email Address
-            </label>
-
-            <input
-              id="customerEmail"
-              name="customerEmail"
-              type="email"
-              placeholder="Optional"
-              autocomplete="email"
-            >
-
-          </div>
-
-
-          <!-- CONTACT PREFERENCE -->
-          <div class="contact-field">
-
-            <label for="contactPreference">
-              How Should We Contact You?
-            </label>
-
-            <select
-              id="contactPreference"
-              name="contactPreference"
-            >
-              <option value="Text message">
-                Text Message
-              </option>
-
-              <option value="Phone call">
-                Phone Call
-              </option>
-
-              <option value="Email">
-                Email
-              </option>
-            </select>
-
-          </div>
-
-
-          <!-- SERVICE -->
           <div class="contact-field contact-field-full">
-
-            <label for="serviceNeeded">
-              What Do You Need Help With? <span>*</span>
-            </label>
-
-            <select
-              id="serviceNeeded"
-              name="serviceNeeded"
-              required
-            >
-              <option value="">
-                Choose a service
-              </option>
-
-              <option value="Lawn mowing">
-                Lawn Mowing
-              </option>
-
-              <option value="Edging and blowing">
-                Edging and Blowing
-              </option>
-
-              <option value="Weed pulling">
-                Weed Pulling
-              </option>
-
-              <option value="Weed control">
-                Weed Control
-              </option>
-
-              <option value="Hedge trimming">
-                Hedge Trimming
-              </option>
-
-              <option value="Yard cleanup">
-                Yard Cleanup
-              </option>
-
-              <option value="Mulch installation">
-                Mulch Installation
-              </option>
-
-              <option value="Plant installation or removal">
-                Plant Installation or Removal
-              </option>
-
-              <option value="Irrigation repair or installation">
-                Irrigation Repair or Installation
-              </option>
-
-              <option value="Landscape lighting">
-                Landscape Lighting
-              </option>
-
-              <option value="Trash or debris haul-off">
-                Trash or Debris Haul-Off
-              </option>
-
-              <option value="Several services">
-                Several Services
-              </option>
-
-              <option value="Other landscaping work">
-                Other Landscaping Work
-              </option>
-            </select>
-
+            <label for="propertyAddress">Property address or city <span>*</span></label>
+            <input id="propertyAddress" name="address" type="text" autocomplete="street-address" placeholder="Street address, city, or neighborhood" maxlength="250" required>
           </div>
-
-
-          <!-- ADDRESS -->
           <div class="contact-field contact-field-full">
-
-            <label for="propertyAddress">
-              Property Address <span>*</span>
-            </label>
-
-            <input
-              id="propertyAddress"
-              name="propertyAddress"
-              type="text"
-              placeholder="Street, city, state, and ZIP code"
-              autocomplete="street-address"
-              required
-            >
-
-          </div>
-
-
-          <!-- PROPERTY SIZE -->
-          <div class="contact-field">
-
-            <label for="propertySize">
-              Property Size
-            </label>
-
-            <select
-              id="propertySize"
-              name="propertySize"
-            >
-              <option value="Not sure">
-                Not Sure
-              </option>
-
-              <option value="Small property">
-                Small Property
-              </option>
-
-              <option value="Medium property">
-                Medium Property
-              </option>
-
-              <option value="Large property">
-                Large Property
-              </option>
-
-              <option value="One acre or more">
-                One Acre or More
-              </option>
+            <label for="serviceNeeded">Service needed <span>*</span></label>
+            <select id="serviceNeeded" name="service" required>
+              <option value="">Choose a service</option>
+              <option value="Lawn mowing">Lawn mowing</option>
+              <option value="Edging and blowing">Edging and blowing</option>
+              <option value="Yard cleanup">Yard / leaf cleanup</option>
+              <option value="Hedge trimming">Hedge trimming</option>
+              <option value="Mulch installation">Mulch installation</option>
+              <option value="Weed pulling">Weed pulling</option>
+              <option value="Weed control">Weed control</option>
+              <option value="Plant installation or removal">Plant installation or removal</option>
+              <option value="Irrigation repair or installation">Irrigation</option>
+              <option value="Landscape lighting">Landscape lighting</option>
+              <option value="Trash or debris haul-off">Debris haul-off</option>
+              <option value="Several services">Several services</option>
+              <option value="Other landscaping work">Other landscaping work</option>
             </select>
-
           </div>
-
-
-          <!-- TIMING -->
-          <div class="contact-field">
-
-            <label for="jobTiming">
-              When Would You Like It Done?
-            </label>
-
-            <select
-              id="jobTiming"
-              name="jobTiming"
-            >
-              <option value="As soon as possible">
-                As Soon as Possible
-              </option>
-
-              <option value="Within one week">
-                Within One Week
-              </option>
-
-              <option value="Within two weeks">
-                Within Two Weeks
-              </option>
-
-              <option value="No rush">
-                No Rush
-              </option>
-
-              <option value="Not sure yet">
-                Not Sure Yet
-              </option>
-            </select>
-
+          <div id="frequencyField" class="contact-field contact-field-full" hidden>
+            <label for="serviceFrequency">How often? (optional)</label>
+            <select id="serviceFrequency" name="frequency"><option value="">Not sure yet</option><option value="One-time service">One-time service</option><option value="Weekly service">Weekly</option><option value="Every two weeks">Every two weeks</option></select>
           </div>
-
-
-          <!-- FREQUENCY -->
           <div class="contact-field contact-field-full">
-
-            <label for="serviceFrequency">
-              One-Time or Recurring Service?
-            </label>
-
-            <select
-              id="serviceFrequency"
-              name="serviceFrequency"
-            >
-              <option value="One-time service">
-                One-Time Service
-              </option>
-
-              <option value="Weekly service">
-                Weekly Service
-              </option>
-
-              <option value="Every two weeks">
-                Every Two Weeks
-              </option>
-
-              <option value="Monthly service">
-                Monthly Service
-              </option>
-
-              <option value="Not sure">
-                Not Sure
-              </option>
-            </select>
-
+            <label for="jobDescription">Additional details (optional)</label>
+            <textarea id="jobDescription" name="details" rows="3" maxlength="1000" placeholder="Anything else we should know?"></textarea>
           </div>
-
-
-          <!-- DESCRIPTION -->
-          <div class="contact-field contact-field-full">
-
-            <label for="jobDescription">
-              What Needs to Be Done? <span>*</span>
-            </label>
-
-            <textarea
-              id="jobDescription"
-              name="jobDescription"
-              rows="7"
-              placeholder="Tell us about the job. For example: how overgrown the yard is, how many bushes need trimming, the size of the cleanup area, or anything else we should know."
-              required
-            ></textarea>
-
-          </div>
-
+          <div class="lead-trap" aria-hidden="true"><label for="companyWebsite">Leave blank</label><input id="companyWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         </div>
-
-
-        <!-- PICTURE NOTE -->
-        <div class="contact-picture-note">
-
-          <div class="contact-picture-icon">
-            <i class="fa-solid fa-camera"></i>
-          </div>
-
-          <div>
-
-            <strong>
-              Please Send Pictures When Possible
-            </strong>
-
-            <p>
-              Clear pictures help us understand the job and may help
-              us give you a faster estimate. Attach them after your
-              text-message app opens.
-            </p>
-
-          </div>
-
+        <p class="contact-form-note" id="leadNotice">Your request will be prepared as a text message to Los Bros Landscaping. Attach photos before you send it if you have them.</p>
+        <p class="contact-form-note">By continuing, you agree we may contact you about this request. <a href="privacy.html">How we use your information</a>.</p>
+        <button class="contact-submit-btn" type="submit" id="quoteSubmit">Continue to text message</button>
+        <div class="lead-result" id="leadResult" role="status" aria-live="polite" hidden>
+          <p id="leadStatus"></p>
+          <a id="smsDraft" class="contact-call-btn" href="sms:+12566385396">Open text message</a>
+          <button id="copyQuote" type="button" class="lead-copy">Copy request</button>
+          <p class="contact-form-note">Press Send in your Messages app. If you're on a computer, copy your request or call 256-638-5396.</p>
         </div>
-
-
-        <!-- SUBMIT BUTTON -->
-        <button
-          class="contact-submit-btn"
-          type="submit"
-        >
-          <i class="fa-solid fa-message"></i>
-          Text My Quote Request
-        </button>
-
-
-        <p class="contact-form-note">
-          Sending this request does not confirm a price or appointment.
-          We will review the job with you before anything is scheduled.
-        </p>
-
+        <p class="contact-form-note">An estimate request is not a confirmed price or appointment.</p>
+        <noscript><p>Please call <a href="tel:+12566385396">256-638-5396</a> or <a href="sms:+12566385396">text us</a> for a free quote.</p></noscript>
       </form>
 
     </section>
@@ -728,7 +440,7 @@
     <!-- Replace # with your Google Business link -->
     <a
       class="contact-social-card social-google"
-      href="https://www.google.com/search?sca_esv=44d7f0e7266e9015&hl=en&authuser=5&sxsrf=APpeQnumvZISKbgguyB59Bl9oW3NBz8n7g%3A1785780102245&q=Los%20Bros%20Landscaping&mat=Ccukmzi3sJpx&sei=jNdwarWaDYnGp84P6Zm_4QM&dlnr=1"
+      href="https://www.google.com/search?q=Los+Bros+Landscaping"
       aria-label="Los Bros Landscaping Google Business Profile"
     >
       <span class="social-icon">
@@ -861,132 +573,13 @@
 
   </div>
 
+<div class="footer-legal"><a href="privacy.html">Privacy &amp; contact information</a></div>
 </footer>
 
 
-<!-- =====================================================
-     QUOTE FORM JAVASCRIPT
-===================================================== -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  const quoteForm =
-    document.getElementById("contactQuoteForm");
-
-  const addressInput =
-    document.getElementById("propertyAddress");
-
-
-  /*
-    Automatically add an address sent from
-    the Service Areas page.
-  */
-  const pageParameters =
-    new URLSearchParams(window.location.search);
-
-  const addressFromMap =
-    pageParameters.get("address");
-
-
-  if (addressFromMap && addressInput) {
-    addressInput.value = addressFromMap;
-  }
-
-
-  if (!quoteForm) {
-    return;
-  }
-
-
-  quoteForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-
-    if (!quoteForm.checkValidity()) {
-      quoteForm.reportValidity();
-      return;
-    }
-
-
-    const customerName =
-      document.getElementById("customerName").value.trim();
-
-    const customerPhone =
-      document.getElementById("customerPhone").value.trim();
-
-    const customerEmail =
-      document.getElementById("customerEmail").value.trim();
-
-    const contactPreference =
-      document.getElementById("contactPreference").value;
-
-    const serviceNeeded =
-      document.getElementById("serviceNeeded").value;
-
-    const propertyAddress =
-      document.getElementById("propertyAddress").value.trim();
-
-    const propertySize =
-      document.getElementById("propertySize").value;
-
-    const jobTiming =
-      document.getElementById("jobTiming").value;
-
-    const serviceFrequency =
-      document.getElementById("serviceFrequency").value;
-
-    const jobDescription =
-      document.getElementById("jobDescription").value.trim();
-
-
-    const quoteMessage =
-`Hello Los Bros Landscaping! I would like a free quote.
-
-Name: ${customerName}
-Phone: ${customerPhone}
-Email: ${customerEmail || "Not provided"}
-Best way to contact me: ${contactPreference}
-
-Service needed: ${serviceNeeded}
-Property address: ${propertyAddress}
-Property size: ${propertySize}
-Service type: ${serviceFrequency}
-Preferred timing: ${jobTiming}
-
-Job details:
-${jobDescription}
-
-I can attach pictures of the property to this message.`;
-
-
-    const encodedMessage =
-      encodeURIComponent(quoteMessage);
-
-
-    /*
-      Different SMS formatting is sometimes required
-      for Apple and Android devices.
-    */
-    const isAppleDevice =
-      /iPhone|iPad|iPod|Macintosh/i.test(
-        navigator.userAgent
-      );
-
-
-    const textLink =
-      isAppleDevice
-        ? "sms:+12566385396&body=" + encodedMessage
-        : "sms:+12566385396?body=" + encodedMessage;
-
-
-    window.location.href = textLink;
-
-  });
-
-});
-</script>
-  
- <script src="quote-ai.js?v=21"></script>
+<script src="lead-config.js?v=1"></script>
+<script src="lead-form.js?v=1"></script>
+<div class="mobile-contact" role="navigation" aria-label="Quick contact"><a href="tel:+12566385396">Call</a><a href="sms:+12566385396">Text</a><a href="contact.html#quoteForm">Free estimate</a></div>
 </body>
 </html>
+
