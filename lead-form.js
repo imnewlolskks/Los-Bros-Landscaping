@@ -4,6 +4,7 @@
   if (!form) return;
   const endpoint = String(window.LOS_BROS_LEADS?.endpoint || "").trim();
   const validEndpoint = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  const preview = window.LOS_BROS_LEADS?.preview === true;
   const notice = document.getElementById("leadNotice");
   const submit = document.getElementById("quoteSubmit");
   const result = document.getElementById("leadResult");
@@ -41,14 +42,14 @@
   syncFrequency();
   service.addEventListener("change", syncFrequency);
   if (validEndpoint) {
-    notice.textContent = "We'll record your request in our private lead tracker and prepare a text message. Attach photos before sending it if you have them.";
+    notice.textContent = preview ? "Private preview: use fictional details. This submits a real test row marked Test in the owner's private Google Sheet." : "Submit your request once and we'll take it from there. No separate text message is required.";
     submit.textContent = "Request free estimate";
   }
   let message = "", lastKey = "", requestId = "", recorded = false;
   const clean = (v,n) => String(v || "").trim().slice(0,n);
   function payload() {
     const data = Object.fromEntries(new FormData(form));
-    return {name:clean(data.name,100), phone:clean(data.phone,25), address:clean(data.address,250), service:clean(data.service,100), frequency:clean(data.frequency,60), details:clean(data.details,1000), website:clean(data.website,200), source:clean(params.get("utm_source") || params.get("source") || "website",100), campaign:clean(params.get("utm_campaign"),100)};
+    return {name:clean(data.name,100), phone:clean(data.phone,25), address:clean(data.address,250), service:clean(data.service,100), frequency:clean(data.frequency,60), details:clean(data.details,1000), website:clean(data.website,200), origin:location.origin, source:preview ? "preview-test" : clean(params.get("utm_source") || params.get("source") || "website",100), campaign:clean(params.get("utm_campaign"),100)};
   }
   function prepareText(data) {
     message = ["Hello Los Bros Landscaping! I'd like a free estimate.", "", "Name: " + data.name, "Phone: " + data.phone, "Property: " + data.address, "Service: " + data.service, data.frequency && "Frequency: " + data.frequency, data.details && "Details: " + data.details].filter(Boolean).join("\n");
@@ -80,7 +81,7 @@
       }
       window.addEventListener("message", receive);
       document.body.append(iframe,post);
-      timeout = setTimeout(() => done(false), 12000);
+      timeout = setTimeout(() => done(false), 18000);
       try { post.submit(); } catch (_) { done(false); }
     });
   }
@@ -98,22 +99,25 @@
       lastKey = key; recorded = false;
       requestId = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
     }
-    prepareText(data); smsDraft.hidden = false; copy.hidden = false;
+    prepareText(data); smsDraft.hidden = preview; copy.hidden = preview;
     if (!validEndpoint) {
-      status.textContent = "Your text is ready. Press Send in your Messages app to complete your request.";
-      location.href = smsDraft.href; return;
+      status.textContent = "Online submission is unavailable. Please text or call us using the options below.";
+      return;
     }
     submit.disabled = true;
-    status.textContent = "Saving your request…";
+    status.textContent = "Submitting your request…";
+    smsDraft.hidden = true; copy.hidden = true;
     try {
       recorded = recorded || await saveToSheet(data);
       status.textContent = recorded
-        ? "Your estimate request is recorded. Open your prewritten text and press Send to message us."
-        : "We couldn't confirm that your request was recorded. You can still text it directly to us below.";
-    } finally { submit.disabled = false; }
-    // Explicit click continues to Messages even if the browser blocks automatic
-    // navigation after asynchronous receipt.
-    location.href = smsDraft.href;
+        ? (preview ? "Test request received! Check your Google Sheet for the row marked Test." : "Thanks! Your estimate request was received. We'll contact you about the next step.")
+        : (preview ? "We could not confirm the test submission. Check the Sheet and try again if needed." : "We could not confirm receipt. Try again or contact us directly by text or phone.");
+      smsDraft.hidden = preview || recorded; copy.hidden = preview || recorded;
+      if (recorded) submit.textContent = "Request received";
+    } finally { submit.disabled = recorded; }
+  });
+  form.addEventListener("input", () => {
+    if (recorded) { submit.disabled = false; submit.textContent = "Request free estimate"; result.hidden = true; }
   });
   copy.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(message); copy.textContent = "Copied"; }
