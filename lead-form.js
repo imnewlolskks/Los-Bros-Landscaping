@@ -45,11 +45,11 @@
     notice.textContent = preview ? "Private preview: use fictional details. This submits a real test row marked Test in the owner's private Google Sheet." : "Submit your request once and we'll take it from there. No separate text message is required.";
     submit.textContent = "Request free estimate";
   }
-  let message = "", lastKey = "", requestId = "", recorded = false;
+  let message = "", lastKey = "", requestId = "", recorded = false, pending = false;
   const clean = (v,n) => String(v || "").trim().slice(0,n);
   function payload() {
     const data = Object.fromEntries(new FormData(form));
-    return {name:clean(data.name,100), phone:clean(data.phone,25), address:clean(data.address,250), service:clean(data.service,100), frequency:clean(data.frequency,60), details:clean(data.details,1000), website:clean(data.website,200), origin:location.origin, source:preview ? "preview-test" : clean(params.get("utm_source") || params.get("source") || "website",100), campaign:clean(params.get("utm_campaign"),100)};
+    return {name:clean(data.name,100), phone:clean(data.phone,25), address:clean(data.address,250), service:clean(data.service,100), frequency:clean(data.frequency,60), details:clean(data.details,1000), website:clean(data.website,200), origin:location.origin, source:preview ? "preview-test" : clean(params.get("utm_source") || params.get("source") || window.LOS_BROS_CAMPAIGN?.utm_source || window.LOS_BROS_CAMPAIGN?.source || "website",100), campaign:clean(params.get("utm_campaign") || window.LOS_BROS_CAMPAIGN?.utm_campaign,100)};
   }
   function prepareText(data) {
     message = ["Hello Los Bros Landscaping! I'd like a free estimate.", "", "Name: " + data.name, "Phone: " + data.phone, "Property: " + data.address, "Service: " + data.service, data.frequency && "Frequency: " + data.frequency, data.details && "Details: " + data.details].filter(Boolean).join("\n");
@@ -59,14 +59,14 @@
   }
   // A simple native form POST works across origins; Apps Script acknowledges with
   // a nonce-matched postMessage. Never display "saved" without that acknowledgment.
-  function saveToSheet(data) {
+  function saveToSheet(data, id) {
     return new Promise((resolve) => {
       const iframe = document.createElement("iframe");
-      iframe.name = "lead-receipt-" + requestId; iframe.hidden = true;
+      iframe.name = "lead-receipt-" + id; iframe.hidden = true;
       iframe.title = "Quote submission receipt";
       const post = document.createElement("form");
       post.method = "POST"; post.action = endpoint; post.target = iframe.name; post.hidden = true;
-      for (const [key,value] of Object.entries({...data, requestId})) {
+      for (const [key,value] of Object.entries({...data, requestId:id})) {
         const field = document.createElement("input");
         field.type = "hidden"; field.name = key; field.value = value; post.append(field);
       }
@@ -76,7 +76,7 @@
         let host;
         try { host = new URL(event.origin).hostname; } catch (_) { return; }
         if (!(host === "script.google.com" || host.endsWith(".googleusercontent.com"))) return;
-        if (event.data?.type !== "los-bros-lead" || event.data.requestId !== requestId) return;
+        if (event.data?.type !== "los-bros-lead" || event.data.requestId !== id) return;
         done(event.data.ok === true);
       }
       window.addEventListener("message", receive);
@@ -87,7 +87,7 @@
   }
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (pending || !form.reportValidity()) return;
     const data = payload();
     if (!data.name || !data.address || !data.service || data.phone.replace(/\D/g,"").length < 7) {
       status.textContent = "Please check your name, phone number, property and service.";
@@ -95,6 +95,7 @@
     }
     if (data.website) return;
     const key = JSON.stringify(data);
+    if (recorded && key === lastKey) return;
     if (key !== lastKey) {
       lastKey = key; recorded = false;
       requestId = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
@@ -104,20 +105,31 @@
       status.textContent = "Online submission is unavailable. Please text or call us using the options below.";
       return;
     }
-    submit.disabled = true;
+    pending = true; submit.disabled = true; form.setAttribute("aria-busy","true");
     status.textContent = "Submitting your request…";
     smsDraft.hidden = true; copy.hidden = true;
     try {
-      recorded = recorded || await saveToSheet(data);
+      recorded = await saveToSheet(data, requestId);
       status.textContent = recorded
-        ? (preview ? "Test request received! Check your Google Sheet for the row marked Test." : "Thanks! Your estimate request was received. We'll contact you about the next step.")
+        ? (preview ? "Test request received! Check your Google Sheet for the row marked Test." : "Thanks for reaching out! We got your request and will contact you soon.")
         : (preview ? "We could not confirm the test submission. Check the Sheet and try again if needed." : "We could not confirm receipt. Try again or contact us directly by text or phone.");
       smsDraft.hidden = preview || recorded; copy.hidden = preview || recorded;
       if (recorded) submit.textContent = "Request received";
-    } finally { submit.disabled = recorded; }
+    } finally {
+      pending = false; form.removeAttribute("aria-busy");
+      const unchanged = JSON.stringify(payload()) === lastKey;
+      submit.disabled = recorded && unchanged;
+      if (!submit.disabled) submit.textContent = "Request free estimate";
+    }
   });
   form.addEventListener("input", () => {
-    if (recorded) { submit.disabled = false; submit.textContent = "Request free estimate"; result.hidden = true; }
+    if (pending) return;
+    if (recorded) {
+      const unchanged = JSON.stringify(payload()) === lastKey;
+      submit.disabled = unchanged;
+      submit.textContent = unchanged ? "Request received" : "Request free estimate";
+      if (!unchanged) result.hidden = true;
+    }
   });
   copy.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(message); copy.textContent = "Copied"; }
